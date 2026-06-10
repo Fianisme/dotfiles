@@ -1,0 +1,151 @@
+@import "../../.cache/wallust/colors-waybar.css";
+
+* {
+  min-height: 0;
+  min-width: 0;
+  font-family: Lexend, "JetBrainsMono NFP";
+  font-size: 16px;
+  font-weight: 600;
+}
+
+window#waybar {
+  background-color: transparent;
+}
+
+/* MODUL UTAMA: Menggunakan Warna Solid Wallust yang Aman */
+#workspaces button,
+#clock,
+#clock.simpleclock,
+#pulseaudio,
+#custom-logo,
+#custom-power,
+#custom-notification,
+#cpu,
+#tray,
+#memory,
+#window,
+#mpris {
+  padding: 0.3rem 0.6rem;
+  margin: 0.4rem 0.25rem;
+  border-radius: 6px;
+  background-color: @color0; /* Menggunakan warna dasar gelap dari tema */
+  color: @foreground;        /* Warna teks mengikuti tema */
+  border: 2px solid @color1;  /* Warna border dinamis */
+}
+
+/* Animasi Border */
+@keyframes warmThemeBorder {
+  0% {
+    border-color: @color2;
+    border-top-color: @color4;
+  }
+  25% {
+    border-color: @color4;
+    border-right-color: @color2;
+  }
+  50% {
+    border-color: @color2;
+    border-bottom-color: @color4;
+  }
+  75% {
+    border-color: @color4;
+    border-left-color: @color2;
+  }
+  100% {
+    border-color: @color2;
+    border-top-color: @color4;
+  }
+}
+
+#workspaces button:hover,
+#clock:hover,
+#clock.simpleclock:hover,
+#pulseaudio:hover,
+#custom-notification:hover,
+#cpu:hover,
+#memory:hover,
+#tray:hover,
+#custom-power:hover {
+  animation: warmThemeBorder 2s infinite linear;
+}
+
+/* Modul MPRIS (Spotify) */
+#mpris {
+  background-color: @color0; 
+  color: @color2;
+  border: 2px solid @color2; 
+  animation: warmThemeBorder 3s infinite linear;
+}
+
+#mpris:hover {
+  animation: warmThemeBorder 1.5s infinite linear;
+  background-color: @color1;
+  color: @foreground;
+}
+
+#mpris.playing {
+  color: @color2;
+  border-color: @color2;
+}
+
+#mpris.paused {
+  color: @color7;
+  border-color: @color8;
+  animation: none;
+}
+
+#cpu { color: @color3; }
+#memory { color: @color4; }
+#clock { color: @color5; }
+#clock.simpleclock { color: @color6; }
+#window { color: @foreground; }
+#pulseaudio { color: @color4; }
+#pulseaudio.muted { color: @color7; opacity: 0.6; }
+#custom-notification { color: @color3; }
+#custom-notification:hover { color: @color2; }
+#custom-power { color: @color1; }
+#custom-power:hover { color: @color2; border-color: @color2; }
+
+/* Pengaturan Workspaces */
+#workspaces button { 
+  background-color: @color0;
+  color: @color7;
+}
+
+#workspaces button:hover { 
+  color: @color0; 
+  background-color: @foreground;
+}
+
+#workspaces button.active { 
+  background-color: @color1;
+  color: @foreground; 
+  border-color: @color2;
+}
+
+#workspaces button.urgent { 
+  background-color: @color9;
+  color: @foreground;
+  border-color: @color9;
+}
+
+#tray { color: @foreground; }
+
+tooltip {
+  background-color: @color0;
+  border: 2px solid @color1;
+  border-radius: 8px;
+  color: @foreground;
+}
+
+#custom-sep {
+  padding: 0px;
+  color: @color7;
+  border: none;
+  background: transparent;
+}
+
+window#waybar.empty #window {
+  background-color: transparent;
+  border: none;
+}
