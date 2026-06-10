@@ -33,9 +33,9 @@ cp -r ~/dotfiles/cava ~/.config/
 
 | Key | Action |
 |-----|--------|
-| `SUPER + Return` | Terminal (Kitty) |
+| `ALT + Q` | Terminal (Kitty) |
 | `SUPER + D` | Launcher (Rofi) |
-| `SUPER + Q` | Close window |
+| `ALT + C` | Close window |
 | `SUPER + F` | Fullscreen |
 | `SUPER + 1-9` | Switch workspace |
 | `SUPER + SHIFT + 1-9` | Move to workspace |
